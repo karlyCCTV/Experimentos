@@ -63,10 +63,11 @@ while gameloop:
   print("Has introducido la letra " + guess)
   if len(guess) != 1:
     continue
-  if guess in incorrect:
-    continue
-  if guess in correct:
-     continue
+  if guess in incorrect or guess in correct:
+      monigote(intentos)
+      gameloop = ui_make(guess,key, correct)
+      print("Ya has introducido esta letra")    
+      continue
 
   if key.find(guess) == -1:
     
