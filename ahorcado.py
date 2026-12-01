@@ -4,7 +4,7 @@
 #|  \|/
 #|  / \
 #__
-def palabras:
+def palabras():
     import random
     palabras = [
     "barbero", "almacen", "atun", "anzuelo", "apatico", "avispa", "avestruz", "bacalao", "anestesia", "aurora",
@@ -74,11 +74,12 @@ def ui_make(guess,key,correct):
   return True
 
 choice = input ("Quieres jugar en solitario o 2 jugadores?")
-if choice == "solitario" {
-    key = palabras
-}else {
+key = ""
+if choice == "solitario":
+    key = palabras()
+else:
     key = input("Introduce la palabra a adivinar\n")
-}
+
 print(" \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n ")
 
 for x in key:
@@ -106,6 +107,5 @@ while gameloop:
     correct.append(guess)
   monigote(intentos)
   gameloop = ui_make(guess,key, correct)
-print("Gracias por jugar")
+print("Gracias por jugar, la palabra era " + key)
 input("ENTER para salir")
-
