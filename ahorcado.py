@@ -1,0 +1,70 @@
+#_____
+#|/  |
+#|   o
+#|  \|/
+#|  / \
+#__
+
+def monigote(intentos):
+  monigote = [
+      "_____\n|/  |\n|   o\n|  \\|/\n|  / \\\n__",   
+      "_____\n|/  |\n|   o\n|  \\|/\n|  /\n__",   
+      "_____\n|/  |\n|   o\n|  \\|/\n|\n__",      
+      "_____\n|/  |\n|   o\n|  \\|\n|\n__",
+      "_____\n|/  |\n|   o\n|   |\n|\n__",
+      "_____\n|/  |\n|   o\n|\n|\n__",
+      "_____\n|/  |\n|\n|\n|\n__",
+      "_____\n|/\n|\n|\n|\n__",
+      "_____\n|\n|\n|\n|\n__",
+      "|\n|\n|\n|\n__",
+      "__",
+      ""
+      ]
+  print("\n\n" + monigote[intentos]+"\n\n")
+
+
+
+def ui_make(guess,key,correct):
+  count = 0
+  for x in key:
+    if x in correct:
+      count += 1
+      print(x, end=" ")
+    else:
+      print("_ ", end="")
+  if len(key) <= count:
+    print("\nLetra Adivinada")
+    return False
+  print("\n\n\n")
+  return True
+
+key = input("Introduce la palabra a adivinar\n")
+print(" \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n ")
+
+for x in key:
+  print("_ ", end="")
+
+print("\n")
+gameloop = True
+intentos = 11
+correct = []
+while gameloop:
+  guess = input("Introduce una letra para adivinar\n")
+  if len(guess) != 1:
+    continue
+
+  if key.find(guess) == -1:
+    intentos -= 1
+    print("Esa letra no esta en la palabra\n")
+    print(f"Te quedan {intentos} intentos\n")
+    if (intentos <= 0):
+      print("Te has quedado sin intentos")
+      gameloop = False
+      monigote(0)
+      continue
+  else:
+    correct.append(guess)
+  monigote(intentos)
+  gameloop = ui_make(guess,key, correct)
+print("Gracias por jugar")
+
