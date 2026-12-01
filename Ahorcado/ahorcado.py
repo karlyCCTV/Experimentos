@@ -61,10 +61,13 @@ while gameloop:
   guess = input("Introduce una letra para adivinar\n")
   if len(guess) != 1:
     continue
+  if guess in incorrect:
+    continue
+  if guess in correct:
+     continue
 
   if key.find(guess) == -1:
-    if guess in incorrect:
-         continue
+    
     incorrect.append(guess)
     intentos -= 1
     print("Esa letra no esta en la palabra\n")
