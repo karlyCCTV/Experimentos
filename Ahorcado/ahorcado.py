@@ -18,8 +18,8 @@ def monigote(intentos):
       "_____\n|/  |\n|\n|\n|\n__",
       "_____\n|/\n|\n|\n|\n__",
       "_____\n|\n|\n|\n|\n__",
-      "|\n|\n|\n|\n__",
-      "__",
+      "\n|\n|\n|\n|\n__",
+      "\n\n\n\n\n__",
       ""
       ]
   print("\n\n" + monigote[intentos]+"\n\n")
@@ -47,7 +47,7 @@ if choice == "solitario":
 else:
     key = input("Introduce la palabra a adivinar\n")
 
-print(" \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n ")
+print(" \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n ")
 
 for x in key:
   print("_ ", end="")
@@ -59,6 +59,8 @@ correct = []
 incorrect = []
 while gameloop:
   guess = input("Introduce una letra para adivinar\n")
+  print(" \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n ")
+  print("Has introducido la letra " + guess)
   if len(guess) != 1:
     continue
   if guess in incorrect:
