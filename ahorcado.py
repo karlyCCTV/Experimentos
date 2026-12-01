@@ -96,9 +96,9 @@ while gameloop:
     continue
 
   if key.find(guess) == -1:
-      if guess in incorrect:
-          continue
-      incorrect.append(guess)
+    if guess in incorrect:
+         continue
+    incorrect.append(guess)
     intentos -= 1
     print("Esa letra no esta en la palabra\n")
     print(f"Te quedan {intentos} intentos\n")
