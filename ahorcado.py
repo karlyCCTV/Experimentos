@@ -67,4 +67,5 @@ while gameloop:
   monigote(intentos)
   gameloop = ui_make(guess,key, correct)
 print("Gracias por jugar")
+input("ENTER para salir")
 
