@@ -73,7 +73,7 @@ def ui_make(guess,key,correct):
   print("\n\n\n")
   return True
 
-choice = input ("Quieres jugar en solitario o 2 jugadores?")
+choice = input ("Quieres jugar en solitario o 2 jugadores?\n")
 key = ""
 if choice == "solitario":
     key = palabras()
