@@ -5,7 +5,7 @@
 #|  / \
 #__
 
-import palabras 
+import palabras
 
 def monigote(intentos):
   monigote = [
@@ -24,7 +24,13 @@ def monigote(intentos):
       ]
   print("\n\n" + monigote[intentos]+"\n\n")
 
-
+def alphabet(correct, incorrect):
+  alphabet = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z"]
+  for x in alphabet:
+    if x in correct or x in incorrect:
+      print("  ", end= "")
+    else:
+      print(f" {x} ", end= "")
 
 def make_ui(guess,key,correct):
   count = 0
@@ -66,10 +72,11 @@ def ahorcado():
     if len(guess) != 1:
       continue
     if guess in incorrect or guess in correct:
-        monigote(intentos)
-        gameloop = make_ui(guess,key, correct)
-        print("Ya has introducido esta letra")    
-        continue
+      alphabet(correct,incorrect)
+      monigote(intentos)
+      gameloop = make_ui(guess,key, correct)
+      print("Ya has introducido esta letra")    
+      continue
 
     if key.find(guess) == -1:
       
@@ -84,6 +91,7 @@ def ahorcado():
         continue
     else:
       correct.append(guess)
+    alphabet(correct,incorrect)
     monigote(intentos)
     gameloop = make_ui(guess,key, correct)
   print("Gracias por jugar, la palabra era " + key)
