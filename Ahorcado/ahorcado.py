@@ -20,7 +20,7 @@ def monigote(intentos):
       "_____\n|\n|\n|\n|\n__",
       "\n|\n|\n|\n|\n__",
       "\n\n\n\n\n__",
-      ""
+      "\n\n\n\n\n"
       ]
   print("\n\n" + monigote[intentos]+"\n\n")
 
