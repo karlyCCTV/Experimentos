@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/Solitario.iml" filepath="$PROJECT_DIR$/Solitario.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Ajedrez.iml" filepath="$PROJECT_DIR$/Ajedrez.iml" />
     </modules>
   </component>
 </project>
