@@ -58,6 +58,7 @@ intentos = 11
 correct = []
 incorrect = []
 while gameloop:
+  print("INFO: Las ñ no existen, usa n"
   guess = input("Introduce una letra para adivinar\n")
   print(" \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n ")
   print("Has introducido la letra " + guess)
