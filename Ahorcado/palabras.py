@@ -179,7 +179,7 @@ def palabras():
     "nieto", "nieve", "nina", "ninez", "nino", "nivel", "nobleza", "noche", "nocion", "nodriza",
     "nogal", "nomada", "nombre", "noria", "norma", "norte", "nota", "noticia", "novela", "novia",
     "noviembre", "novio", "nube", "nuca", "nucleo", "nudo", "nuera", "nuez", "numero", "nutria",
-    "nandú", "ñame", "ñoqui", "obediencia", "obispo", "objeto", "obligacion", "obra", "obrero", "observacion",
+    "nandú", "name", "noqui", "obediencia", "obispo", "objeto", "obligacion", "obra", "obrero", "observacion",
     "obstaculo", "ocasion", "oceano", "ocio", "octubre", "ocupacion", "ocurrencia", "odio", "oeste", "ofensa",
     "oferta", "oficial", "oficina", "oficio", "ofrenda", "oido", "ojal", "ojo", "ola", "oleaje",
     "olfato", "oliva", "olivo", "olla", "olmo", "olor", "olvido", "ombligo", "onda", "onza",
