@@ -5,7 +5,7 @@
 #|  / \
 #__
 
-import palabras
+import palabras 
 
 def monigote(intentos):
   monigote = [
@@ -26,7 +26,7 @@ def monigote(intentos):
 
 
 
-def ui_make(guess,key,correct):
+def make_ui(guess,key,correct):
   count = 0
   for x in key:
     if x in correct:
@@ -40,50 +40,60 @@ def ui_make(guess,key,correct):
   print("\n\n\n")
   return True
 
-choice = input ("Quieres jugar en solitario o 2 jugadores?\n")
-key = ""
-if choice == "solitario":
-    key = palabras.palabras()
-else:
-    key = input("Introduce la palabra a adivinar\n")
-
-print(" \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n ")
-
-for x in key:
-  print("_ ", end="")
-
-print("\n")
-gameloop = True
-intentos = 11
-correct = []
-incorrect = []
-while gameloop:
-  print("INFO: Las ñ no existen, usa n")
-  guess = input("Introduce una letra para adivinar\n")
-  print(" \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n ")
-  print("Has introducido la letra " + guess)
-  if len(guess) != 1:
-    continue
-  if guess in incorrect or guess in correct:
-      monigote(intentos)
-      gameloop = ui_make(guess,key, correct)
-      print("Ya has introducido esta letra")    
-      continue
-
-  if key.find(guess) == -1:
-    
-    incorrect.append(guess)
-    intentos -= 1
-    print("Esa letra no esta en la palabra\n")
-    print(f"Te quedan {intentos} intentos\n")
-    if (intentos <= 0):
-      print("Te has quedado sin intentos")
-      gameloop = False
-      monigote(0)
-      continue
+def ahorcado():
+  choice = input ("Quieres jugar en solitario o 2 jugadores?\n")
+  key = ""
+  if choice == "solitario":
+      key = palabras.palabras()
   else:
-    correct.append(guess)
-  monigote(intentos)
-  gameloop = ui_make(guess,key, correct)
-print("Gracias por jugar, la palabra era " + key)
-input("ENTER para salir")
+      key = input("Introduce la palabra a adivinar\n")
+
+  print(" \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n ")
+
+  for x in key:
+    print("_ ", end="")
+
+  print("\n")
+  gameloop = True
+  intentos = 11
+  correct = []
+  incorrect = []
+  while gameloop:
+    print("INFO: Las ñ no existen, usa n")
+    guess = input("Introduce una letra para adivinar\n")
+    print(" \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n ")
+    print("Has introducido la letra " + guess)
+    if len(guess) != 1:
+      continue
+    if guess in incorrect or guess in correct:
+        monigote(intentos)
+        gameloop = make_ui(guess,key, correct)
+        print("Ya has introducido esta letra")    
+        continue
+
+    if key.find(guess) == -1:
+      
+      incorrect.append(guess)
+      intentos -= 1
+      print("Esa letra no esta en la palabra\n")
+      print(f"Te quedan {intentos} intentos\n")
+      if (intentos <= 0):
+        print("Te has quedado sin intentos")
+        gameloop = False
+        monigote(0)
+        continue
+    else:
+      correct.append(guess)
+    monigote(intentos)
+    gameloop = make_ui(guess,key, correct)
+  print("Gracias por jugar, la palabra era " + key)
+
+def gameloop():
+  choice = ""
+  while choice.upper() != "EXIT":
+    ahorcado()
+    print("Escribe 'EXIT' para dejar de jugar")
+    choice = input("Presiona ENTER para jugar otra vez\n")
+    print(" \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n ")
+
+gameloop()
