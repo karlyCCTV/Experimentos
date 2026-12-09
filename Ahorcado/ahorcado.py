@@ -47,9 +47,9 @@ def make_ui(guess,key,correct):
   return True
 
 def ahorcado():
-  choice = input ("Quieres jugar en solitario o 2 jugadores?\n")
+  choice = input ("Quieres jugar en solitario(enter) o 2 jugadores?\n")
   key = ""
-  if choice == "solitario":
+  if choice == "":
       key = palabras.palabras()
   else:
       key = input("Introduce la palabra a adivinar\n")
