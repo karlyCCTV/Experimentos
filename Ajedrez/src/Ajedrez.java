@@ -12,7 +12,11 @@ public class Ajedrez {
     //black chess bishop	♝	U+265D	&#9821;	&#x265D;
     //black chess knight	♞	U+265E	&#9822;	&#x265E;
     //black chess pawn	♟︎	U+265F	&#9823;	&#x265F;
+
     public static void main(String[] args) {
+        Jugador blanco = new Jugador(0);
+        Jugador negro = new Jugador(1);
+
         make_ui();
         Scanner scanner = new Scanner(System.in);
         System.out.println("Introduce la pieza que quieras mover");
