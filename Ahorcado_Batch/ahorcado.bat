@@ -1,4 +1,8 @@
 @echo off
 call palabras.bat
-echo %result%
-pause
+set /p "choice=Quieres jugar en solitario (Enter) o 2 jugadores (Escribe algo)?"
+if "%choice%"=="" (
+	echo solitario
+)
+cls
+pause	
