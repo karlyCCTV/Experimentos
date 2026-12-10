@@ -1,7 +1,6 @@
 @echo off
 setlocal enabledelayedexpansion
 call palabras.bat
-
 call buildlogo.bat nada
 echo Quieres jugar en solitario (Enter) o 2 jugadores (Escribe algo)?	
 set /p "choice="
@@ -15,11 +14,12 @@ if "%choice%"=="" (
 cls
 set incoList=0
 set attempts=11
+set alfaLoop=0
 :gameloop
 	set "l=0"
 	set "i=0"
 	if defined guess echo Has introducido la letra %guess%
-	call buildui.bat %attempts%
+	goto alfabeto
 	:ui
 		set "char=!choice:~%i%,1!"
 		if not defined char goto uiEnd
@@ -115,3 +115,54 @@ if %state%==win (
 	echo Has ganado
 )
 pause
+exit /b
+
+:alfabeto
+set alfabeto[0]=a
+set alfabeto[1]=b
+set alfabeto[2]=c
+set alfabeto[3]=d
+set alfabeto[4]=e
+set alfabeto[5]=f
+set alfabeto[6]=g
+set alfabeto[7]=h
+set alfabeto[8]=i
+set alfabeto[9]=j
+set alfabeto[10]=k
+set alfabeto[11]=l
+set alfabeto[12]=m
+set alfabeto[13]=n
+set alfabeto[14]=o
+set alfabeto[15]=p
+set alfabeto[16]=q
+set alfabeto[17]=r
+set alfabeto[18]=s
+set alfabeto[19]=t
+set alfabeto[20]=u
+set alfabeto[21]=v
+set alfabeto[22]=w
+set alfabeto[23]=x
+set alfabeto[24]=y
+set alfabeto[25]=z
+set legacyAlfaLoop=-1
+set alfaLoop=0
+:alfaLoop
+	set alfaCheck=!alfabeto[%alfaLoop%]!
+	set /a alfaLoop+=1
+	set /a legacyAlfaLoop+=1
+	if not defined alfaCheck goto alfaLoopEnd
+	set alfaInLoop=0
+	:alfaInLoop
+	set alfaInCheck=!incorrect[%alfaInLoop%]!
+	set /a alfaInLoop+=1
+	if not defined alfaInCheck goto alfaInLoopEnd
+	if !alfaInCheck!==!alfaCheck! (
+		set alfabeto[!legacyAlfaLoop!]=_
+	)
+	goto alfaInLoop
+	:alfaInLoopEnd
+	<nul set /p=!alfabeto[%legacyAlfaLoop%]!  
+	goto alfaLoop
+:alfaLoopEnd
+call buildui.bat %attempts%	
+goto ui
