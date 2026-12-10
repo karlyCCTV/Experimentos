@@ -65,8 +65,8 @@ set attempts=11
 	set "char=!guess:~1,1!"
 	if defined char goto lengthEnd
 	::fin de check
-	:check
 	set correctState=
+	:check
 		set "char=!choice:~%i%,1!"
 		if not defined char (
 			if defined correctState (
