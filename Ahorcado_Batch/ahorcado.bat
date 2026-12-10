@@ -66,16 +66,23 @@ set attempts=11
 	if defined char goto lengthEnd
 	::fin de check
 	:check
+	set correctState=
 		set "char=!choice:~%i%,1!"
-		if not defined char goto incorrect
+		if not defined char (
+			if defined correctState (
+				goto correctEnd
+			) else (
+				goto incorrect
+			)
+		)
 		if %char%==%guess% goto correct
 		set /a i+=1
 		goto check
 		:correct
+			set correctState=True
 			set correct[%i%]=%guess%
-			cls
-			echo %guess% es correcto
-			goto gameloop
+			set /a i+=1
+			goto check
 		:incorrect
 			set incorrect[%incoList%]=%guess%
 			set /a incoList+=1
@@ -86,6 +93,10 @@ set attempts=11
 			)
 			cls
 			echo %guess% es incorrecto
+			goto gameloop
+		:correctEnd
+			cls
+			echo %guess% es correcto
 			goto gameloop
 	:lengthend
 	cls
@@ -103,5 +114,4 @@ if %state%==win (
 	call buildlogo.bat %state%
 	echo Has ganado
 )
-set
 pause
