@@ -13,10 +13,12 @@ if "%choice%"=="" (
 	set /p "choice="
 )
 cls
+set incoList=0
 set attempts=11
 :gameloop
 	set "l=0"
 	set "i=0"
+	if defined guess echo Has introducido la letra %guess%
 	call buildui.bat %attempts%
 	:ui
 		set "char=!choice:~%i%,1!"
@@ -45,6 +47,19 @@ set attempts=11
 	echo Te quedan %attempts% intentos
 	echo Introduce una letra para adivinar
 	set /p "guess="
+	set incoCLoop=0
+	::bucle para comprobar que la misma letra incorrecta no se pone dos veces
+		:incoCheck
+			set incoCheck=!incorrect[%incoCLoop%]!
+			if not defined incoCheck goto incoCheckEnd
+			if /i %incoCheck%==%guess% goto incoCheckCatch
+			set /a incoCLoop+=1	
+			goto incoCheck
+	:incoCheckCatch
+	cls	
+	echo Ya has introducido %guess%
+	goto gameloop
+	:incoCheckEnd
 	set "i=0"
 	::check de la longitud para asegurarse que es una letra y no una palabra
 	set "char=!guess:~1,1!"
@@ -58,17 +73,20 @@ set attempts=11
 		goto check
 		:correct
 			set correct[%i%]=%guess%
-			goto checkEnd
+			cls
+			echo %guess% es correcto
+			goto gameloop
 		:incorrect
+			set incorrect[%incoList%]=%guess%
+			set /a incoList+=1
 			set /a attempts-=1
 			if %attempts%==0 (
 					set "state=lose"
 					goto gameloopEnd
 			)
-			goto checkEnd
-	:checkEnd
-	cls
-	goto gameloop
+			cls
+			echo %guess% es incorrecto
+			goto gameloop
 	:lengthend
 	cls
 	echo %guess% no es valido
@@ -85,4 +103,5 @@ if %state%==win (
 	call buildlogo.bat %state%
 	echo Has ganado
 )
+set
 pause
