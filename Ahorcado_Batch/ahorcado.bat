@@ -1,6 +1,7 @@
 @echo off
 setlocal enabledelayedexpansion
 call palabras.bat
+call buildlogo.bat nada
 echo Quieres jugar en solitario (Enter) o 2 jugadores (Escribe algo)?	
 set /p "choice="
 if "%choice%"=="" (
@@ -45,9 +46,15 @@ set alfaLoop=0
 	echo.
 
 	echo INFO: Las enye no existen, usa n
+	echo Para acabar la partida, escribe EXIT
 	echo Te quedan %attempts% intentos
 	echo Introduce una letra para adivinar
 	set /p "guess="
+	if /i "%guess%"=="exit" (
+		cls
+		call buildlogo.bat nada
+		exit /b
+	)
 	set incoCLoop=0
 	::bucle para comprobar que la misma letra incorrecta no se pone dos veces
 		:incoCheck
@@ -114,6 +121,7 @@ if %state%==win (
 	call buildlogo.bat %state%
 	echo Has ganado
 )
+pause
 echo La palabra era %choice%
 exit /b
 
