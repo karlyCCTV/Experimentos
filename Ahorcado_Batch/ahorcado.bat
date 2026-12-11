@@ -83,7 +83,7 @@ set alfaLoop=0
 				goto incorrect
 			)
 		)
-		if %char%==%guess% goto correct
+		if /i %char%==%guess% goto correct
 		set /a i+=1
 		goto check
 		:correct
