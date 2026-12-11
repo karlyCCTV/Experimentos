@@ -1,6 +1,5 @@
 @echo off
 title Ahorcado en Terminal
-call buildlogo.bat nada
 :loopstart
 	call ahorcado.bat
 	echo.
