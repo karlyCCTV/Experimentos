@@ -1,7 +1,6 @@
 @echo off
 setlocal enabledelayedexpansion
 call palabras.bat
-call buildlogo.bat nada
 echo Quieres jugar en solitario (Enter) o 2 jugadores (Escribe algo)?	
 set /p "choice="
 if "%choice%"=="" (
@@ -116,7 +115,6 @@ if %state%==win (
 	call buildlogo.bat %state%
 	echo Has ganado
 )
-pause
 exit /b
 
 :alfabeto
