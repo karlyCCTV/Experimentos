@@ -121,7 +121,6 @@ if %state%==win (
 	call buildlogo.bat %state%
 	echo Has ganado
 )
-pause
 echo La palabra era %choice%
 exit /b
 
