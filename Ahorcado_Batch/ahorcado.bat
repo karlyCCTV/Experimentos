@@ -19,7 +19,7 @@ set alfaLoop=0
 	set "l=0"
 	set "i=0"
 	if defined guess echo Has introducido la letra %guess%
-	goto alfabeto
+	call buildui.bat %attempts%	
 	:ui
 		set "char=!choice:~%i%,1!"
 		if not defined char goto uiEnd
@@ -34,11 +34,13 @@ set alfaLoop=0
 	:uiEnd
 	echo.
 
+
 	if %l%==%i% (
 	set state=win
 		goto gameloopEnd
 	)
-	
+	goto alfabeto
+	:alfabetoContinue
 	echo.
 	set "gameloop=True"
 	echo.
@@ -164,5 +166,5 @@ set alfaLoop=0
 	<nul set /p=!alfabeto[%legacyAlfaLoop%]!  
 	goto alfaLoop
 :alfaLoopEnd
-call buildui.bat %attempts%	
-goto ui
+
+goto alfabetoContinue
