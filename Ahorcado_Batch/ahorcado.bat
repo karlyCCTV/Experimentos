@@ -109,12 +109,12 @@ cls
 if %state%==lose (
 	call buildlogo.bat %state%
 	echo Has perdido
-	echo La palabra era %choice%
 )
 if %state%==win (
 	call buildlogo.bat %state%
 	echo Has ganado
 )
+echo La palabra era %choice%
 exit /b
 
 :alfabeto
